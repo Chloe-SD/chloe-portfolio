@@ -5,6 +5,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 
 import CsharpOriginal from "react-devicons/csharp/original";
+import GoOriginal from "react-devicons/go/original";
+import LinuxOriginal from "react-devicons/linux/original";
 import PythonOriginal from "react-devicons/python/original";
 import TailwindcssOriginalWordmark from "react-devicons/tailwindcss/original-wordmark";
 import JavaOriginal from "react-devicons/java/original";
@@ -21,17 +23,20 @@ import SqliteOriginal from "react-devicons/sqlite/original";
 import IconPostgresql from "react-devicons/postgresql/original";
 import AzureOriginal from "react-devicons/azure/original";
 import DockerOriginal from "react-devicons/docker/original";
+import BunOriginal from "react-devicons/bun/original";
+import GrpcOriginal from "react-devicons/grpc/original";
+import RaspberrypiOriginal from "react-devicons/raspberrypi/original";
 import { RiVercelLine } from "react-icons/ri";
 import { FaAws } from "react-icons/fa";
 
-type Category = "Frontend" | "Backend" | "Databases" | "Security" | "Cloud/DevOps";
+type Category = "Frontend" | "Backend & APIs" | "Databases" | "Systems & Protocols" | "Cloud/DevOps";
 type Skill = { name: string; category: Category };
 
 const SKILL_GROUPS: Record<Category, string[]> = {
   Frontend: ["React", "Next.js", "React Native", "Tailwind CSS", "HTML5", "CSS3"],
-  Backend: ["Node.js", "TypeScript", "JavaScript", "Python", "Java", "C#"],
+  "Backend & APIs": ["Go", "Bun", "Node.js", "TypeScript", "JavaScript", "Python", "Java", "C#"],
   Databases: ["PostgreSQL", "MySQL", "SQLite", "Firestore"],
-  Security: [], // kept for future use
+  "Systems & Protocols": ["Linux", "Raspberry Pi", "gRPC", "Protocol Buffers", "CAN Bus", "Node-RED"],
   "Cloud/DevOps": ["Azure", "AWS", "Docker", "Vercel", "Firebase"],
 };
 
@@ -44,6 +49,11 @@ const SKILLS_FOR_POOL: Skill[] = ALL_CATEGORIES.flatMap((cat) =>
 );
 
 const skillIcons: Record<string, React.ReactNode | null> = {
+  Go: <GoOriginal />,
+  Bun: <BunOriginal />,
+  Linux: <LinuxOriginal />,
+  "Raspberry Pi": <RaspberrypiOriginal />,
+  "gRPC": <GrpcOriginal />,
   JavaScript: <JavascriptOriginal />,
   TypeScript: <TypescriptOriginal />,
   Python: <PythonOriginal />,

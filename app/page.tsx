@@ -6,7 +6,6 @@ import ContactForm from "./sections/contact/Contact";
 import ProjectsSection from "./sections/projects/ProjectsSection";
 import { motion, useReducedMotion } from "framer-motion";
 import SkillsSection from "./sections/skills/SkillsSection";
-import ServicesSection from "./sections/services/ServicesSection";
 import AboutSection from "./sections/about/AboutSection";
 
 export default function Home() {
@@ -44,7 +43,7 @@ export default function Home() {
                 viewport={{ once: true, amount: 0.6 }}
                 className="test-lg uppercase tracking-widest text-slate-200"
               >
-                Chloe Nibali — Software Developer
+                Chloe Nibali — Full-Stack Software Developer
               </motion.h1>
 
               <motion.p
@@ -54,13 +53,11 @@ export default function Home() {
                 viewport={{ once: true, amount: 0.6 }}
                 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight "
               >
-                Turning Complex Data into
+                Building Software
                 <br className="hidden sm:block" />
                 <span className="sm:whitespace-nowrap">
-                  {" "}
-                  Simple{" "}
                   <span className="bg-gradient-to-r from-rose-500 via-fuchsia-500 to-amber-500 bg-clip-text text-transparent">
-                    Inclusive Solutions
+                    from Hardware to Cloud
                   </span>
                 </span>
               </motion.p>
@@ -73,11 +70,11 @@ export default function Home() {
                 className="max-w-2xl text-lg"
               >
                 <span className="font-bold text-xl text-rose-300">
-                  I build tools that solve real-world problems.
+                  I make complex systems work together.
                 </span>
                 <br />
-                From the security and efficiency your business needs, to the
-                accessible user-experience your customers deserve.
+                From device communication and telemetry to backend services and
+                operator interfaces, I build software that connects the pieces.
               </motion.p>
 
               <motion.div
@@ -96,54 +93,13 @@ export default function Home() {
                   View Projects
                 </a>
                 <a
-                  href="#services"
+                  href="#contact"
                   className="inline-flex items-center rounded-xl border border-rose-400 px-5 py-3 font-medium 
               hover:bg-slate-700"
                 >
-                  Work With Me
+                  Get in Touch
                 </a>
               </motion.div>
-
-              {/* Split Path */}
-              <div
-                className="grid md:grid-cols-2 gap-4 pt-4"
-                aria-label="Choose your path"
-              >
-                {[
-                  {
-                    title: "For Recruiters",
-                    body: "See my deployed applications featuring multi-portal dynamic UIs, secure auth and RBAC, and cross-platform data handling.",
-                    href: "#projects",
-                    cta: "View Portfolio →"
-                  },
-                  {
-                    title: "For Businesses",
-                    body: "Need a website that actually serves your customers? I create clean, accessible sites that are mobile friendly and easy for you to maintain.",
-                    href: "#services",
-                    cta: "See Services →"
-                  }
-                ].map((card) => (
-                  <motion.a
-                    key={card.title}
-                    href={card.href}
-                    variants={fadeUp}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true, amount: 0.3 }}
-                    className="group rounded-2xl border border-fuchsia-400 p-6 
-                  bg-slate-800/50 shadow-md shadow-rose-900/50
-                  hover:shadow-lg transition-shadow"
-                  >
-                    <h2 className="text-xl text-rose-300 font-semibold mb-2">
-                      {card.title}
-                    </h2>
-                    <p>{card.body}</p>
-                    <span className="mt-3 inline-block text-amber-700 group-hover:underline">
-                      {card.cta}
-                    </span>
-                  </motion.a>
-                ))}
-              </div>
             </div>
           </section>
 
@@ -165,9 +121,6 @@ export default function Home() {
           {/* Skills */}
           <SkillsSection />
 
-          {/* Services */}
-          <ServicesSection />
-
           {/* Contact */}
           <section id="contact" className="border-t border-slate-200">
             <div className="mx-auto max-w-6xl px-4 py-16 grid lg:grid-cols-2 gap-8">
@@ -176,8 +129,8 @@ export default function Home() {
                   Let&apos;s talk
                 </h2>
                 <p className="mt-2">
-                  Tell me about your project or role. I usually respond within
-                  1-2 business days.
+                  For professional inquiries, collaboration, or questions about
+                  my work, get in touch.
                 </p>
                 <ul className="mt-4 text-sm grid gap-1">
                   <li>

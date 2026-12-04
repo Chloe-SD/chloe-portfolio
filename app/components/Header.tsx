@@ -4,12 +4,11 @@ import { Menu, X } from 'lucide-react';
 import Media from './Media';
 
 // Constants used for navigation and sections
-const sections = ['home', 'projects', 'services', 'about', 'contact'];
+const sections = ['home', 'about', 'projects', 'skills', 'contact'];
 
 const navLinks = [
   { href: "#about", label: "About" },
   { href: "#projects", label: "Projects" },
-  { href: "#services", label: "Services" },
   { href: "#contact", label: "Contact" },
 ];
 

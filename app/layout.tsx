@@ -17,19 +17,19 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Chloe Nibali - Software Developer",
-  description: "Security-focused full-stack developer",
+  title: "Chloe Nibali - Full-Stack Software Developer",
+  description: "Full-stack software developer building software across hardware, cloud services, and user-facing applications.",
   openGraph: {
-    title: 'Chloe Nibali - Full-Stack Developer',
-    description: 'Security-focused developer with live production applications and client experience.',
+    title: 'Chloe Nibali - Full-Stack Software Developer',
+    description: 'Building software across hardware, cloud services, and user-facing applications.',
     url: 'https://codebychloe.com',
-    siteName: 'Chloe Nibali -Software Developer',
+    siteName: 'Chloe Nibali - Full-Stack Software Developer',
     images: [
       {
         url: 'https://codebychloe.com/socialShare.png', 
         width: 1200,
         height: 630,
-        alt: 'Chloe Nibali - Software Developer Portfolio',
+        alt: 'Chloe Nibali - Full-Stack Software Developer Portfolio',
       }
     ],
     locale: 'en_US',
@@ -37,8 +37,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Chloe Nibali - Software Developer',
-    description: 'Security-focused developer with live production applications.',
+    title: 'Chloe Nibali - Full-Stack Software Developer',
+    description: 'Building software across hardware, cloud services, and user-facing applications.',
     images: ['https://codebychloe.com/socialShare.png'],
   },
 };

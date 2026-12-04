@@ -72,7 +72,7 @@ export default function ContactForm() {
           required
           aria-required="true"
           maxLength={1000}
-          placeholder="Tell me about your project, timeline, or questions about my work..."
+          placeholder="Tell me what you would like to discuss..."
           className="w-full rounded-lg border border-rose-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2"
         />
         <ValidationError prefix="Message" field="message" errors={state.errors} className="mt-1 text-sm text-rose-600" />

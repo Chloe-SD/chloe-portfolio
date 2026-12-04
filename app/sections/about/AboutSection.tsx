@@ -54,17 +54,34 @@ const AboutSection: React.FC = () => {
         <div className="grid gap-8 lg:grid-cols-2">
           {/* Left: copy */}
           <div>
+            <div className="mb-6 rounded-2xl border border-fuchsia-400 bg-slate-800/50 p-5">
+              <p className="text-sm uppercase tracking-wide text-rose-300">
+                Current role · April 2026–Present
+              </p>
+              <h3 className="mt-1 text-xl font-semibold">Software Developer at ZeroSound</h3>
+              <p className="mt-2 text-slate-200">
+                Building software for industrial active noise control systems across device
+                communication and telemetry, Go services, Protocol Buffers/gRPC, and a Bun/TypeScript
+                frontend. My work also includes role-based access control, event-driven behavior, and alerting.
+              </p>
+            </div>
+
             <p className="text-lg leading-relaxed">
-              I&apos;m a Canada based software developer focused on building accessible, fast, and reliable web experiences.
-              I love turning messy real-world requirements into clean and pleasant human-centered experiences. On
-              projects, I think in journeys: how a person discovers, uses, and trusts your product, and what we
-              can do to make each step clearer and kinder.
+              Before software, I was a Harley-Davidson mechanic, doing custom electrical work, performance
+              tuning and helping build custom motorcycles. I was always drawn to how every part works together toward
+              a common goal. I didn&apos;t have the words for it then, but I was already a systems thinker.
             </p>
 
             <p className="mt-4 text-base text-slate-200">
-              My background blends hands-on craft experience with modern web dev. I bring that “measure twice, cut once”
-              mindset to code. I prioritize inclusive design, security, and simple architectures you can evolve
-              over time.
+              Software became another way to work on those puzzles. I still love finding the best “wiring,”
+              tuning for performance, and making all the pieces fit.
+            </p>
+
+            <p className="mt-4 text-base text-slate-200">
+              I enjoy working across disciplines: asking questions to understand what people need and finding
+              shared language with non-technical partners and technical specialists alike. My mechanic background
+              helps me explain complex ideas through familiar analogies. I like owning features end to end and designing 
+              them to evolve as requirements change.
             </p>
 
             {/* Hobby chips */}
