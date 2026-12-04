@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 
@@ -78,19 +78,23 @@ const skillIcons: Record<string, React.ReactNode | null> = {
 };
 
 const SectionHeader = () => (
-  <header className="mb-6">
-    <h2 className="text-2xl sm:text-3xl font-bold">Technical Skills</h2>
+  <header className="mb-8 max-w-3xl">
+    <p className="section-kicker mb-4">Range, not silos</p>
+    <h2 className="font-display text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl">The tools behind the work.</h2>
+    <p className="mt-4 leading-relaxed text-slate-400">
+      Comfortable moving between the physical system, the services that support it, and the interface people rely on.
+    </p>
   </header>
 );
 
 const CategoryCard: React.FC<{ title: Category; items: string[] }> = ({ title, items }) => (
-  <div className="rounded-3xl border border-fuchsia-400 p-5 bg-slate-800/50 backdrop-blur-sm">
-    <h3 className="font-semibold mb-3">{title}</h3>
+  <div className="surface-card p-5 sm:p-6">
+    <h3 className="mb-4 font-display text-lg font-semibold text-white">{title}</h3>
     <ul className="flex flex-wrap gap-2">
       {items.map((label) => (
         <li
           key={`${title}-${label}`}
-          className="rounded-full border border-rose-200 px-3 py-1 text-sm inline-flex items-center gap-2"
+          className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-slate-300 transition hover:border-[var(--accent)]/50 hover:text-white"
         >
           {skillIcons[label] && <span className="text-base" aria-hidden>{skillIcons[label]}</span>}
           <span>{label}</span>
@@ -101,9 +105,9 @@ const CategoryCard: React.FC<{ title: Category; items: string[] }> = ({ title, i
 );
 
 const PingDot: React.FC = () => (
-  <span className="relative inline-flex mr-2">
-    <span className="absolute inline-flex h-2 w-2 rounded-full bg-fuchsia-400 opacity-75 animate-ping" />
-    <span className="relative inline-flex h-2 w-2 rounded-full bg-fuchsia-500" />
+  <span className="relative mr-2 inline-flex">
+    <span className="absolute inline-flex h-2 w-2 animate-ping rounded-full bg-[var(--accent)] opacity-75" />
+    <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent)]" />
   </span>
 );
 
@@ -117,7 +121,10 @@ const FloatingPool: React.FC<{ paused: boolean }> = ({ paused }) => {
   const [containerSize, setContainerSize] = useState<ContainerSize>({ width: 0, height: 0 });
   const [windowWidth, setWindowWidth] = useState(0);
 
-  const getCardSize = () => (windowWidth <= 640 ? 112 : windowWidth <= 1024 ? 144 : 192);
+  const getCardSize = useCallback(
+    () => (windowWidth <= 640 ? 112 : windowWidth <= 1024 ? 144 : 192),
+    [windowWidth]
+  );
 
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
@@ -148,8 +155,7 @@ const FloatingPool: React.FC<{ paused: boolean }> = ({ paused }) => {
       velocity: { x: (Math.random() - 0.5) * 2, y: (Math.random() - 0.5) * 2 },
     }));
     setCardStates(initial);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [containerSize.width, containerSize.height, windowWidth]);
+  }, [containerSize.width, containerSize.height, getCardSize]);
 
   useEffect(() => {
     if (paused) return;
@@ -177,7 +183,7 @@ const FloatingPool: React.FC<{ paused: boolean }> = ({ paused }) => {
     };
     const id = setInterval(tick, 50);
     return () => clearInterval(id);
-  }, [containerSize, windowWidth, paused]);
+  }, [containerSize, getCardSize, paused]);
 
   const cardSize = getCardSize();
   const selectedSkills = selectedCategory
@@ -205,17 +211,17 @@ const FloatingPool: React.FC<{ paused: boolean }> = ({ paused }) => {
   const minHeight = Math.max(baseMinHeight, gridMinHeight);
 
   return (
-    <div className="flex flex-col h-full w-full select-none">
-      <div className="flex-none bg-slate-900 bg-opacity-50 rounded-t-lg border-t-2 border-x-2 border-fuchsia-200">
-        <div className="flex flex-wrap justify-center gap-2 mt-4">
+    <div className="surface-card flex h-full w-full flex-col overflow-hidden">
+      <div className="flex-none border-b border-white/10 bg-slate-950/40 p-4">
+        <div className="mt-1 flex flex-wrap justify-center gap-2">
           {ALL_CATEGORIES.map((category) => {
             const active = selectedCategory === category;
             return (
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                className={`relative px-3 py-1.5 text-sm md:px-4 md:py-2 md:text-base rounded-md border-2 border-fuchsia-200 shadow-md shadow-purple-800 transition-colors
-                ${active ? "bg-slate-700 text-white" : "bg-rose-500/50 text-white hover:bg-pink-600"}`}
+                className={`relative rounded-full border px-4 py-2 text-sm transition-colors
+                ${active ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]" : "border-white/10 text-slate-300 hover:border-white/30 hover:text-white"}`}
                 aria-pressed={active}
                 type="button"
               >
@@ -227,7 +233,7 @@ const FloatingPool: React.FC<{ paused: boolean }> = ({ paused }) => {
         </div>
 
         {selectedCategory === null ? (
-          <p className="text-center text-fuchsia-200 text-sm mt-2">
+          <p className="mt-3 text-center text-sm text-slate-400">
             Pick a category—selected skills will snap to the center.
           </p>
         ) : (
@@ -235,7 +241,7 @@ const FloatingPool: React.FC<{ paused: boolean }> = ({ paused }) => {
             <button
               type="button"
               onClick={() => setSelectedCategory(null)}
-              className="inline-flex items-center rounded-xl border border-rose-200 px-3 py-1 text-sm hover:bg-rose-50"
+              className="inline-flex items-center rounded-full border border-white/15 px-4 py-2 text-sm text-slate-300 hover:bg-white/5"
             >
               Clear selection
             </button>
@@ -245,7 +251,7 @@ const FloatingPool: React.FC<{ paused: boolean }> = ({ paused }) => {
 
       <div
         ref={containerRef}
-        className="flex-grow relative overflow-hidden bg-slate-900 bg-opacity-50 rounded-b-lg border-b-2 border-x-2 border-fuchsia-200"
+        className="relative min-h-[34rem] flex-grow overflow-hidden bg-slate-950/30"
         style={{ minHeight }}
       >
         <AnimatePresence>
@@ -258,7 +264,7 @@ const FloatingPool: React.FC<{ paused: boolean }> = ({ paused }) => {
               if (i !== -1) gridPos = { row: Math.floor(i / gridColumns), col: i % gridColumns };
             }
 
-            const state = cardStates[index] || { position: { x: 0, y: 0 } };
+              const state = cardStates[index] || { position: { x: 0, y: 0 } };
 
             return (
               <motion.div
@@ -266,7 +272,7 @@ const FloatingPool: React.FC<{ paused: boolean }> = ({ paused }) => {
                 className={`absolute ${
                   cardSize === 112 ? "w-28 h-28" : cardSize === 144 ? "w-36 h-36" : "w-48 h-48"
                 } rounded-lg shadow-md flex flex-col items-center justify-center ${
-                  isSelected ? "bg-slate-700 text-white z-10 border-2 border-fuchsia-200" : "bg-gray-500/50 text-white"
+                  isSelected ? "z-10 border border-[var(--accent)] bg-slate-900 text-white shadow-[0_0_30px_rgba(198,243,106,0.12)]" : "border border-white/10 bg-slate-800/80 text-slate-400"
                 }`}
                 initial={
                   isSelected ? { scale: 0.7, opacity: 0 } : { scale: 0.7, x: state.position.x, y: state.position.y }
@@ -301,30 +307,30 @@ const SkillsSection: React.FC = () => {
   const [paused, setPaused] = useState(false);
 
   return (
-    <section id="skills" className="border-t border-slate-200">
-      <div className="mx-auto max-w-6xl px-4 py-16">
+    <section id="skills" className="border-t border-white/10 py-20 sm:py-24">
+      <div className="section-wrap">
         <SectionHeader />
 
-        <div className="mb-6 flex items-center gap-3">
-          <span className="text-sm font-medium">Organize skills</span>
-          <div className="inline-flex rounded-xl border border-rose-200 overflow-hidden">
+        <div className="mb-6 flex flex-wrap items-center gap-3">
+          <span className="font-mono text-xs uppercase tracking-[0.12em] text-slate-500">Display</span>
+          <div className="inline-flex overflow-hidden rounded-full border border-white/10 bg-white/[0.03]">
             <button
               type="button"
               onClick={() => setMode("boring")}
               aria-pressed={mode === "boring"}
-              className={`px-3 py-1.5 text-sm ${mode === "boring" ? "bg-fuchsia-50 text-fuchsia-900" : "hover:bg-rose-50"}`}
+              className={`px-4 py-2 text-sm transition ${mode === "boring" ? "bg-[var(--accent)] font-medium text-slate-950" : "text-slate-300 hover:text-white"}`}
             >
-              Boring
+              Grid
             </button>
             <button
               type="button"
               onClick={() => setMode("bouncy")}
               aria-pressed={mode === "bouncy"}
-              className={`px-3 py-1.5 text-sm border-l border-rose-200 ${
-                mode === "bouncy" ? "bg-fuchsia-50 text-fuchsia-900" : "hover:bg-rose-50"
+              className={`border-l border-white/10 px-4 py-2 text-sm transition ${
+                mode === "bouncy" ? "bg-[var(--accent)] font-medium text-slate-950" : "text-slate-300 hover:text-white"
               }`}
             >
-              Bouncy
+              Orbit
             </button>
           </div>
 
@@ -332,7 +338,7 @@ const SkillsSection: React.FC = () => {
             <button
               type="button"
               onClick={() => setPaused((p) => !p)}
-              className="ml-2 inline-flex items-center gap-2 rounded-xl border border-rose-200 px-3 py-1.5 text-sm hover:bg-rose-50"
+              className="ml-1 inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300 transition hover:border-white/30 hover:text-white"
             >
               {paused ? <Play size={16} /> : <Pause size={16} />}
               {paused ? "Resume Motion" : "Pause Motion"}
@@ -341,7 +347,7 @@ const SkillsSection: React.FC = () => {
         </div>
 
         {mode === "boring" ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {ALL_CATEGORIES.map((title) => (
               <CategoryCard key={title} title={title} items={SKILL_GROUPS[title]} />
             ))}

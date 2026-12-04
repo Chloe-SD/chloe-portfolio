@@ -13,61 +13,55 @@ const ProjectCard = ({ project, openModal }: ProjectCardProps) => {
   const { title, subtitle, description, thumbnail, tags } = project;
 
   return (
-    <div
-      className="bg-slate-900 bg-opacity-50 border-2 border-fuchsia-200 
-                    shadow-md shadow-purple-800 rounded-md overflow-hidden
-                    flex flex-col h-full transition-all hover:shadow-lg hover:shadow-purple-700"
+    <article
+      className="group surface-card flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-[rgba(198,243,106,0.42)] hover:shadow-[0_28px_80px_rgba(0,0,0,0.4)]"
     >
-      {/* Thumbnail with consistent aspect ratio */}
-      <div className="relative w-full pt-[56.25%] p-2">
-        {" "}
-        {/* 16:9 aspect ratio */}
+      <div className="relative aspect-[1.65] overflow-hidden border-b border-white/10">
         <Image
           src={thumbnail}
           alt={title}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="absolute top-0 left-0 object-cover"
-          priority
+          className="object-cover transition duration-700 group-hover:scale-[1.04]"
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#090d12]/75 via-transparent to-transparent" aria-hidden />
+        <span className="absolute bottom-4 left-4 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-white/75">
+          {project.id === "structuralWallRig" ? "Industrial systems" : "Selected project"}
+        </span>
       </div>
 
-      {/* Content section */}
-      <div className="p-5 flex flex-col flex-grow">
-        {/* Tags bar */}
-        <div className="flex flex-wrap gap-2 mb-3">
+      <div className="flex flex-grow flex-col p-5 sm:p-6">
+        <div className="mb-4 flex flex-wrap gap-2">
           {tags?.slice(0, 3).map((tag, i) => (
             <span
               key={i}
-              className="text-xs bg-pink-500 px-2 py-1 rounded-full text-white"
+              className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[0.62rem] uppercase tracking-wide text-slate-300"
             >
               {tag}
             </span>
           ))}
           {tags?.length > 3 && (
-            <span className="text-xs text-gray-400">
+            <span             className="px-1 text-xs text-slate-500">
               +{tags.length - 3} more
             </span>
           )}
         </div>
 
-        <h3 className="text-xl font-bold mb-1">{title}</h3>
-        <h4 className="text-sm text-pink-300 mb-3">{subtitle}</h4>
+        <h3 className="font-display text-xl font-semibold tracking-tight text-white">{title}</h3>
+        <h4 className="mb-3 mt-1 text-sm text-[var(--blue)]">{subtitle}</h4>
 
-        <p className="text-gray-300 mb-4 flex-grow line-clamp-3">
+        <p className="mb-6 flex-grow text-sm leading-relaxed text-slate-400 line-clamp-4">
           {description}
         </p>
 
         <button
           onClick={() => openModal(project)}
-          className="mt-auto flex items-center gap-2 bg-pink-500 hover:bg-pink-600 
-                    text-white font-bold py-2 px-4 rounded-md transition-colors
-                    border-2 border-fuchsia-200 shadow-md shadow-purple-800 self-start"
+          className="mt-auto inline-flex items-center gap-2 self-start rounded-full border border-white/15 px-4 py-2.5 text-sm font-medium text-white transition group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]"
         >
-          View Project <ArrowRight size={16} />
+          Explore case study <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
         </button>
       </div>
-    </div>
+    </article>
   );
 };
 

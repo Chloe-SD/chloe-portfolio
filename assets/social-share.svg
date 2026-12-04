@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="wash" x1="120" y1="30" x2="1090" y2="610" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#132128"/>
+      <stop offset=".58" stop-color="#0B1118"/>
+      <stop offset="1" stop-color="#101A1D"/>
+    </linearGradient>
+    <linearGradient id="wire" x1="790" y1="175" x2="1090" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C6F36A"/>
+      <stop offset="1" stop-color="#70D7D0"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#D3E5DD" stroke-opacity=".075"/>
+    </pattern>
+    <filter id="glow" x="720" y="130" width="460" height="430" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" rx="28" fill="url(#wash)"/>
+  <rect width="1200" height="630" rx="28" fill="url(#grid)"/>
+  <circle cx="1000" cy="320" r="165" fill="#70D7D0" fill-opacity=".12" filter="url(#glow)"/>
+
+  <rect x="76" y="70" width="44" height="44" rx="13" fill="#C6F36A"/>
+  <text x="98" y="98" fill="#090D12" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">CN</text>
+  <text x="136" y="99" fill="#EDF2EB" font-family="Arial, sans-serif" font-size="17" font-weight="600">CHLOE NIBALI</text>
+  <text x="76" y="205" fill="#C6F36A" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3">FULL-STACK SOFTWARE DEVELOPER</text>
+  <text x="76" y="286" fill="#EDF2EB" font-family="Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-2">Complex systems.</text>
+  <text x="76" y="355" fill="#C6F36A" font-family="Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-2">Connected software.</text>
+  <text x="78" y="411" fill="#AEBCC0" font-family="Arial, sans-serif" font-size="20">From hardware and telemetry to cloud services and</text>
+  <text x="78" y="441" fill="#AEBCC0" font-family="Arial, sans-serif" font-size="20">the interfaces people rely on.</text>
+  <circle cx="85" cy="523" r="5" fill="#C6F36A"/>
+  <text x="103" y="529" fill="#8D9A9F" font-family="Arial, sans-serif" font-size="14" letter-spacing="1">SOFTWARE DEVELOPER AT ZEROSOUND</text>
+  <text x="77" y="584" fill="#66757B" font-family="Arial, sans-serif" font-size="14">CODEBYCHLOE.COM</text>
+
+  <path d="M790 244H862V315H925V386H1000V457H1090" stroke="url(#wire)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="790" cy="244" r="23" fill="#101A20" stroke="#C6F36A" stroke-width="2"/>
+  <circle cx="925" cy="315" r="23" fill="#101A20" stroke="#A8ECA2" stroke-width="2"/>
+  <circle cx="1000" cy="386" r="23" fill="#101A20" stroke="#70D7D0" stroke-width="2"/>
+  <circle cx="1090" cy="457" r="23" fill="#101A20" stroke="#70D7D0" stroke-width="2"/>
+  <path d="M782 244h16M790 236v16M917 315h16M925 307v16M992 386h16M1000 378v16M1082 457h16M1090 449v16" stroke="#EDF2EB" stroke-opacity=".8" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="752" y="208" fill="#9AA8AD" font-family="Arial, sans-serif" font-size="12" letter-spacing="1.5">HARDWARE</text>
+  <text x="893" y="275" fill="#9AA8AD" font-family="Arial, sans-serif" font-size="12" letter-spacing="1.5">SERVICES</text>
+  <text x="965" y="346" fill="#9AA8AD" font-family="Arial, sans-serif" font-size="12" letter-spacing="1.5">CLOUD</text>
+  <text x="1055" y="417" fill="#9AA8AD" font-family="Arial, sans-serif" font-size="12" letter-spacing="1.5">PEOPLE</text>
+</svg>

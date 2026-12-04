@@ -84,7 +84,7 @@ const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
       <div
         ref={modalContentRef}
         role="dialog"
@@ -92,15 +92,12 @@ const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) => {
         aria-labelledby="modal-title"
         aria-describedby="modal-description"
         tabIndex={-1}
-        className="bg-slate-900 border-2 border-fuchsia-200 shadow-lg shadow-purple-800 
-                 rounded-md w-full max-w-4xl max-h-[90vh] overflow-y-auto relative"
+        className="surface-card relative max-h-[90vh] w-full max-w-4xl overflow-y-auto"
       >
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 bg-slate-800 hover:bg-slate-700 
-                   p-2 rounded-full text-white z-10 transition-all hover:text-pink-600
-                   flex items-center justify-center"
+          className="absolute right-4 top-4 z-10 flex items-center justify-center rounded-full border border-white/15 bg-slate-950/80 p-2 text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
           aria-label="Close modal"
         >
           <X size={20} />
@@ -169,7 +166,7 @@ const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) => {
             <h2 id="modal-title" className="text-2xl font-bold text-white">
               {title}
             </h2>
-            <p id="modal-desc" className="text-pink-300">
+            <p id="modal-desc" className="text-[var(--blue)]">
               {subtitle}
             </p>
           </div>
@@ -222,8 +219,7 @@ const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) => {
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 
-                         text-white px-4 py-2 rounded-md transition-colors"
+                className="flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-white transition-colors hover:border-white/30 hover:bg-white/5"
               >
                 <Github size={18} /> GitHub Repo
               </a>
@@ -233,9 +229,7 @@ const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) => {
                 href={liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 bg-pink-500 hover:bg-pink-600 
-                         text-white px-4 py-2 rounded-md transition-colors
-                         border-2 border-fuchsia-200"
+                className="flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-slate-950 transition-colors hover:bg-white"
               >
                 <ExternalLink size={18} /> View Live
               </a>

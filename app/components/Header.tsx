@@ -4,18 +4,18 @@ import { Menu, X } from 'lucide-react';
 import Media from './Media';
 
 // Constants used for navigation and sections
-const sections = ['home', 'about', 'projects', 'skills', 'contact'];
+const sections = ['home', 'projects', 'skills', 'about', 'contact'];
 
 const navLinks = [
-  { href: "#about", label: "About" },
   { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Toolkit" },
+  { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
-  const [isCompact, setIsCompact] = useState(false);
   
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -33,7 +33,6 @@ const Header = () => {
           break;
         }
       }
-      setIsCompact(window.scrollY > 400);
     };
     
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -123,8 +122,8 @@ const Header = () => {
   const DesktopNavLink: React.FC<NavLinkProps> = ({ href, children }) => (
     <a
       href={href}
-      className={`transition-colors text-lg md:text-xl px-2 py-1 rounded font-medium
-        ${activeSection === href.slice(1) ? 'text-fuchsia-400' : 'text-white hover:text-pink-300'}`}
+      className={`rounded-full px-3 py-2 text-sm font-medium transition-colors
+        ${activeSection === href.slice(1) ? 'bg-white/10 text-[var(--accent)]' : 'text-slate-300 hover:text-white'}`}
     >
       {children}
     </a>
@@ -135,10 +134,10 @@ const Header = () => {
     <a
       ref={isFirst ? firstFocusableRef : null}
       href={href}
-      className={`block w-full text-left px-6 py-4 text-xl font-medium transition-colors
+      className={`block w-full rounded-xl px-5 py-4 text-lg font-medium transition-colors
         ${activeSection === href.slice(1) 
-          ? 'text-fuchsia-400 bg-slate-800' 
-          : 'text-white hover:text-pink-300 hover:bg-slate-800'
+          ? 'text-[var(--accent)] bg-white/5'
+          : 'text-slate-200 hover:text-white hover:bg-white/5'
         }`}
       onClick={() => setIsMenuOpen(false)}
       tabIndex={isMenuOpen ? 0 : -1}
@@ -159,30 +158,30 @@ const Header = () => {
         Skip to main content
       </a>
       
-      <header 
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-slate-900 bg-opacity-95
-          ${isCompact ? 'py-2' : 'py-4 md:py-6'}`}
-      >
-        <div className='container mx-auto px-4 flex justify-between items-center max-w-6xl'>
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#090d12]/80 py-3 backdrop-blur-xl">
+        <div className="section-wrap flex items-center justify-between gap-5">
           {/* Logo */}
-          <p 
-            className={`font-display font-bold text-fuchsia-200 cursor-pointer transition-all duration-300
-              ${isCompact ? 'text-xl md:text-2xl' : 'text-2xl md:text-4xl'}`}
-            onClick={scrollToTop}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => e.key === 'Enter' && scrollToTop()}
-            aria-label='Homepage - Scroll to top'
+          <a
+            href="#home"
+            className="group inline-flex items-center gap-3"
+            onClick={(event) => {
+              event.preventDefault();
+              scrollToTop();
+            }}
+            aria-label="Chloe Nibali, back to top"
           >
-            <span className="bg-gradient-to-r from-rose-400 to-fuchsia-500 bg-clip-text text-transparent">
-              Code by Chloe
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--accent)] font-display text-sm font-bold text-slate-950 transition-transform group-hover:rotate-[-8deg]">
+              CN
             </span>
-          </p>
+            <span className="font-display text-base font-semibold tracking-tight text-white sm:text-lg">
+              Chloe Nibali<span className="ml-1 text-[var(--accent)]">.</span>
+            </span>
+          </a>
           
           {/* Mobile Menu Button */}
           <button 
             ref={buttonRef}
-            className="md:hidden text-white p-2 hover:text-fuchsia-300 transition-colors"
+            className="rounded-xl border border-white/10 p-2 text-white transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] md:hidden"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMenuOpen}
@@ -193,8 +192,8 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:block" aria-label="Main navigation">
-            <ul className="flex items-center space-x-4">
-              {navLinks.map((link, idx) => (
+            <ul className="flex items-center gap-1">
+              {navLinks.map((link) => (
                 <li key={link.href}>
                   <DesktopNavLink href={link.href}>{link.label}</DesktopNavLink>
                 </li>
@@ -212,7 +211,7 @@ const Header = () => {
       {/* Mobile Menu Overlay - Separate component for better performance */}
       {isMenuOpen && (
         <div 
-          className="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden transition-opacity duration-300"
+          className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm md:hidden"
           aria-hidden="true"
         />
       )}
@@ -221,22 +220,22 @@ const Header = () => {
       <nav
         ref={menuRef}
         id="mobile-menu"
-        className={`fixed top-[55px] left-0 right-0 bg-slate-900 z-40 md:hidden transition-transform duration-300 ease-in-out transform shadow-lg
-          ${isMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'}`}
+        className={`fixed inset-x-0 top-[4.1rem] z-40 border-b border-white/10 bg-[#0c1218]/95 px-4 py-4 shadow-2xl backdrop-blur-xl transition-all duration-300 md:hidden
+          ${isMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0 pointer-events-none'}`}
         aria-label="Mobile navigation"
         aria-hidden={!isMenuOpen}
       >
-        <div className="py-2 mt-5"> 
+        <div className="section-wrap">
           <ul>
-            {navLinks.map((link, idx) => (
+            {navLinks.map((link, index) => (
               <li key={link.href}>
-                <MobileNavLink href={link.href}>{link.label}</MobileNavLink>
+                <MobileNavLink href={link.href} isFirst={index === 0}>{link.label}</MobileNavLink>
               </li>
             ))}
           </ul>
           
           {/* Mobile Social Media */}
-          <div className="px-6 py-4 border-t border-slate-800 mt-2">
+          <div className="mt-3 border-t border-white/10 px-5 py-4">
             <Media />
           </div>
         </div>

@@ -1,24 +1,18 @@
 
 import React from 'react';
-import Media from './Media';
 import { ChevronUp } from 'lucide-react';
 
 const Footer = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
-    <footer className="bg-slate-900/80 border-t border-slate-700 py-8">
-      <div className="container mx-auto px-4 max-w-6xl flex flex-col md:flex-row justify-between items-center">
-        <p className="text-slate-400 text-sm">© Chloe Nibali 2025</p>
-        <button
-          onClick={scrollToTop}
-          className="mt-4 md:mt-0 text-slate-400 hover:text-rose-300 transition-colors"
-          aria-label="Scroll to top"
+    <footer className="border-t border-white/10 py-6">
+      <div className="section-wrap flex flex-col items-center justify-between gap-4 text-sm text-slate-500 sm:flex-row">
+        <p>© {new Date().getFullYear()} Chloe Nibali <span className="mx-2 text-slate-700">/</span> Built with curiosity</p>
+        <a
+          href="#home"
+          className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
         >
-          <ChevronUp size={24} />
-        </button>
+          Back to top <ChevronUp size={15} aria-hidden />
+        </a>
       </div>
     </footer>
   );

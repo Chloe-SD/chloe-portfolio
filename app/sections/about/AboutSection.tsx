@@ -45,39 +45,42 @@ const AboutSection: React.FC = () => {
   const current = HOBBIES.find((h) => h.key === active)!;
 
   return (
-    <section id="about" className="border-t border-slate-200">
-      <div className="mx-auto max-w-6xl px-4 py-16">
-        <header className="mb-6">
-          <h2 className="text-2xl sm:text-3xl font-bold">About Chloe</h2>
+    <section id="about" className="border-t border-white/10 py-20 sm:py-24">
+      <div className="section-wrap">
+        <header className="mb-10 max-w-3xl">
+          <p className="section-kicker mb-4">The person behind the systems</p>
+          <h2 className="font-display text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl">
+            A mechanic&apos;s mindset.<br className="hidden sm:block" /> A software-sized toolkit.
+          </h2>
         </header>
 
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           {/* Left: copy */}
           <div>
-            <div className="mb-6 rounded-2xl border border-fuchsia-400 bg-slate-800/50 p-5">
-              <p className="text-sm uppercase tracking-wide text-rose-300">
-                Current role · April 2026–Present
+            <div className="surface-card mb-7 p-5 sm:p-6">
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent)]">
+                Current role <span className="mx-1 text-slate-600">/</span> April 2026—Present
               </p>
-              <h3 className="mt-1 text-xl font-semibold">Software Developer at ZeroSound</h3>
-              <p className="mt-2 text-slate-200">
+              <h3 className="mt-2 font-display text-xl font-semibold text-white">Software Developer at ZeroSound</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300">
                 Building software for industrial active noise control systems across device
                 communication and telemetry, Go services, Protocol Buffers/gRPC, and a Bun/TypeScript
                 frontend. My work also includes role-based access control, event-driven behavior, and alerting.
               </p>
             </div>
 
-            <p className="text-lg leading-relaxed">
+            <p className="text-lg leading-relaxed text-slate-200">
               Before software, I was a Harley-Davidson mechanic, doing custom electrical work, performance
               tuning and helping build custom motorcycles. I was always drawn to how every part works together toward
               a common goal. I didn&apos;t have the words for it then, but I was already a systems thinker.
             </p>
 
-            <p className="mt-4 text-base text-slate-200">
+            <p className="mt-4 text-base leading-relaxed text-slate-400">
               Software became another way to work on those puzzles. I still love finding the best “wiring,”
               tuning for performance, and making all the pieces fit.
             </p>
 
-            <p className="mt-4 text-base text-slate-200">
+            <p className="mt-4 text-base leading-relaxed text-slate-400">
               I enjoy working across disciplines: asking questions to understand what people need and finding
               shared language with non-technical partners and technical specialists alike. My mechanic background
               helps me explain complex ideas through familiar analogies. I like owning features end to end and designing 
@@ -86,8 +89,8 @@ const AboutSection: React.FC = () => {
 
             {/* Hobby chips */}
             <div className="mt-6">
-              <div className="mb-2 flex items-center gap-2 text-sm text-slate-300">
-                <Camera className="h-4 w-4" aria-hidden />
+              <div className="mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-slate-400">
+                <Camera className="h-4 w-4 text-[var(--accent)]" aria-hidden />
                 <span>psst… click a hobby ↓</span>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -99,8 +102,8 @@ const AboutSection: React.FC = () => {
                       type="button"
                       onClick={() => setActive(h.key)}
                       aria-pressed={activeBtn}
-                      className={`rounded-xl border px-3 py-1.5 text-sm transition-colors inline-flex items-center gap-2
-                        ${activeBtn ? "border-fuchsia-400 bg-fuchsia-50 text-fuchsia-900" : "border-rose-200 hover:bg-rose-50"}`}
+                      className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-sm transition-colors
+                        ${activeBtn ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]" : "border-white/10 text-slate-300 hover:border-white/30 hover:bg-white/5"}`}
                     >
                       <span aria-hidden className="text-base">{h.emoji}</span>
                       <span className="sr-only">{h.label} photo</span>
@@ -112,8 +115,8 @@ const AboutSection: React.FC = () => {
                   type="button"
                   onClick={() => setActive("default")}
                   aria-pressed={active === "default"}
-                  className={`rounded-xl border px-3 py-1.5 text-sm transition-colors inline-flex items-center gap-2
-                    ${active === "default" ? "border-fuchsia-400 bg-fuchsia-50 text-fuchsia-900" : "border-rose-200 hover:bg-rose-50"}`}
+                  className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-sm transition-colors
+                    ${active === "default" ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]" : "border-white/10 text-slate-300 hover:border-white/30 hover:bg-white/5"}`}
                 >
                   <span aria-hidden className="text-base">🔄</span>
                   <span className="sr-only">Reset to portrait</span>
@@ -124,13 +127,13 @@ const AboutSection: React.FC = () => {
           </div>
 
           {/* Right: photo switcher (Next/Image + motion wrapper) */}
-          <div className="relative max-w-md mx-20">
+          <div className="relative mx-auto w-full max-w-md">
             <div
-              className="overflow-hidden rounded-3xl border border-fuchsia-400 bg-slate-800/50 backdrop-blur-sm"
+              className="surface-card overflow-hidden p-2"
               aria-live="polite"
             >
               {/* Make this div the aspect-ratio & positioning context for fill images */}
-              <div className="relative aspect-[4/5] sm:aspect-[4/5] lg:aspect-[4/5]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1rem]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={current.key}
@@ -153,7 +156,7 @@ const AboutSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-3 text-sm text-slate-300">
+            <div className="mt-3 font-mono text-xs uppercase tracking-[0.14em] text-slate-500">
               {active === "default" ? "Chloe" : `${current.emoji} ${current.label}`}
               <span className="sr-only"> photo selected.</span>
             </div>

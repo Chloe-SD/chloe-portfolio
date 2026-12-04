@@ -2,53 +2,128 @@
 @tailwind components;
 @tailwind utilities;
 
-
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+  color-scheme: dark;
+  --canvas: #090d12;
+  --panel: #111820;
+  --panel-raised: #17212b;
+  --ink: #edf2eb;
+  --muted: #9aa8ad;
+  --line: rgba(207, 225, 219, 0.13);
+  --accent: #c6f36a;
+  --accent-soft: rgba(198, 243, 106, 0.12);
+  --blue: #70d7d0;
 }
 
 html {
   scroll-behavior: smooth;
-}
-
-h1, ul, span, p {
-  user-select: none;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background: #181825; /* fallback color to use before image is loaded - less jarring color change */
-  background-image: url("../public/cmore1.webp");
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 86% 7%, rgba(35, 83, 87, 0.22), transparent 34rem),
+    radial-gradient(ellipse at 10% 40%, rgba(72, 98, 45, 0.12), transparent 34rem),
+    var(--canvas);
 }
 
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(179, 209, 195, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(179, 209, 195, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  content: "";
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+::selection {
+  color: var(--canvas);
+  background: var(--accent);
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.section-wrap {
+  width: min(100% - 2rem, 76rem);
+  margin-inline: auto;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--accent);
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.section-kicker::before {
+  width: 1.4rem;
+  height: 1px;
+  background: currentColor;
+  content: "";
+}
+
+.surface-card {
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, rgba(23, 33, 43, 0.88), rgba(15, 22, 29, 0.88));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+}
+
+.signal-grid {
+  background-image:
+    linear-gradient(rgba(179, 209, 195, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(179, 209, 195, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.signal-beacon {
+  animation: beacon-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes beacon-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(198, 243, 106, 0.35); }
+  50% { box-shadow: 0 0 0 9px rgba(198, 243, 106, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-/* This is to prevent fields from turning bright white when you use autofill on the contact form, it overrides browser default CSS for autofill  */
+/* Keep autofilled form controls legible on the dark contact panel. */
 input:-webkit-autofill,
 textarea:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0 1000px #374151 inset !important; /* Tailwind's bg-gray-700 */
-  box-shadow: 0 0 0 1000px #374151 inset !important;
-  -webkit-text-fill-color: #fff !important;
-  color: #fff !important;
+  -webkit-box-shadow: 0 0 0 1000px #17212b inset !important;
+  box-shadow: 0 0 0 1000px #17212b inset !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  color: var(--ink) !important;
   transition: background-color 5000s ease-in-out 0s;
 }
-
-
-
